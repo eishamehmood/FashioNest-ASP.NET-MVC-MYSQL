@@ -1,0 +1,45 @@
+﻿@{
+    ViewData["Title"] = "Admin Portal";
+}
+
+<div class="container mt-5" style=" background-color: #f9f9f9;
+        padding: 20px;
+        border-radius: 10px;
+        box-shadow: 0 4px 8px rgba(0,0,0,0.1);">
+    <h1 class="text-center mb-4" style=" color: #333;
+        font-weight: bold;">
+        Admin Portal
+    </h1>
+
+    <div class="row justify-content-center">
+        <div class="col-md-3">
+            <button type="button" class="btn btn-outline-primary btn-block mb-3" onclick="window.location.href='@Url.Action("Add", "Admin")'">Add Product</button>
+        </div>
+        <div class="col-md-3">
+            <button type="button" class="btn btn-outline-danger btn-block mb-3" onclick="window.location.href='@Url.Action("Delete", "Admin")'">Delete Product</button>
+        </div>
+        <div class="col-md-3">
+            <button type="button" class="btn btn-outline-warning btn-block mb-3" onclick="window.location.href='@Url.Action("Update", "Admin")'">Update Product</button>
+        </div>
+        <div class="col-md-3">
+            <button type="button" class="btn btn-outline-info btn-block mb-3" onclick="window.location.href='@Url.Action("ViewProducts", "Admin")'">View Products</button>
+        </div>
+
+        <div class="row p-1">
+            <div class="col-3 text-end mt-5">
+               
+                <input type="button" id="sendButton" class="btn btn-outline-secondary btn-block mb-3" style="padding-right: 120px;" value="Sale Notification" />
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Optional Bootstrap CSS and JS (Include these if not already present in your layout) -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+
+
+<!--the references to javascript source files-->
+@*<script src="~/js/signalr/dist/browser/signalr.js"></script> *@
+<script src="~/lib/microsoft/signalr/dist/browser/signalr.js"></script>
+<script src="~/js/chat.js"></script><!--I have to create this file this is the file that contain the  client side javascript code to speak to hub -->

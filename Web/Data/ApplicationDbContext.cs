@@ -1,0 +1,14 @@
+﻿using Web.Models;
+using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore;
+
+namespace Web.Data
+{
+    public class ApplicationDbContext : IdentityDbContext<MyClass>
+    {
+        public ApplicationDbContext(DbContextOptions<ApplicationDbContext> options)
+            : base(options)
+        {
+        }
+    }
+}

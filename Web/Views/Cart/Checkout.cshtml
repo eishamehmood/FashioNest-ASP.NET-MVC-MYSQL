@@ -1,0 +1,262 @@
+﻿
+@{
+    ViewData["Title"] = "Checkout";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    decimal total_price = 0; // Initialize the total pric
+}
+
+@model Web.Models.ViewModel
+
+<!--This is the view for of categories-->
+<div class="container mt-4 mb-3">
+    <div class="row">
+        <div class="col-12">
+            <ul class="list-unstyled d-flex flex-wrap styles justify-content-center">
+                @foreach (var c in Model.Categories)
+                {
+                    <li><div class="col-2"><a href="/Product/@c.Type"><span class="list-category">@c.Type.ToUpper()</span></a></div></li>
+                }
+
+            </ul>
+        </div>
+    </div>
+</div>
+
+
+<div class="container mt-5 mb-5">
+    <form method="post" action="/Order/Order">
+        <div class="row justify-content-between ">
+            <div class="col-md-7 col-sm-12 mt-3">
+                <h4 class="text-dark">Billing Address</h4>
+                
+
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                       <input type="email" class="form-control" id="email" name="Email" value="@ViewBag.Email" readonly>
+                    </div>
+                    <div class="form-group">
+                        <label for="country">Country</label>
+                        <input type="text" class="form-control" id="country" placeholder="Enter country" name="Country" required>
+                    </div>
+
+                    <div class="form-group">
+                        <div class="row">
+
+                            <div class="col-md-6 col-sm-12">
+                                <label for="FirstName">FirstName</label>
+                                <input type="text" class="form-control" id="FirstName" placeholder="Enter First name" name="FirstName" required>
+                            </div>
+                            <div class="col-md-6 col-sm-12">
+                                <label for="LastName">Last Name</label>
+                                <input type="text" class="form-control" id="LastName" placeholder="Enter last name" name="LastName" required>
+                            </div>
+                        </div>
+
+                    </div>
+
+
+                    <div class="form-group">
+                        <label for="address">Address</label>
+                    <input type="text" class="form-control" id="address" placeholder="Enter address" name="Address" required>
+                    </div>
+
+
+                    <div class="form-group">
+                        <div class="row">
+
+                            <div class="col-md-6 col-sm-12">
+                                <label for="city">City</label>
+                                <input type="text" class="form-control" id="city" placeholder="Enter city" name="City" required>
+                            </div>
+                            <div class="col-md-6 col-sm-12">
+                                <label for="zipCode">Zip Code</label>
+                                <input type="text" class="form-control" id="zipCode" placeholder="Enter zip code" name="Zip" required>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div class="form-group">
+                        <label for="PhoneNumber">Phone Number</label>
+                    <input type="tel" class="form-control" id="PhoneNumber" placeholder="Enter Phone Number" name="PhoneNumber" required>
+                    </div>
+
+
+                    <h4 class="mt-4 text-dark">Payment</h4>
+
+                    <!--Payment-->
+                <!-- Credit Card -->
+                <div class="form-check">
+                    <input class="form-check-input" type="radio" name="paymentMethod" id="creditCard" value="CreditCard" required>
+                    <label class="form-check-label" for="creditCard">
+                        <span class="font-weight-bold">Credit Card</span>
+                    </label>
+                </div>
+                <div id="creditCardDetails" style="display: none;">
+                    <div class="form-group mt-3">
+                        <label for="CreditCardName">Cardholder Name</label>
+                        <input type="text" class="form-control" id="CreditCardName" placeholder="Enter cardholder name" name="CreditCardName">
+                    </div>
+                    <div class="form-group mt-3">
+                        <label for="CreditCardNumber">Card Number</label>
+                        <input type="text" class="form-control" id="CreditCardNumber" placeholder="Enter card number" name="CreditCardNumber">
+                    </div>
+                </div>
+
+                <!-- Debit Card -->
+                <div class="form-check">
+                    <input class="form-check-input" type="radio" name="paymentMethod" id="debitCard" value="DebitCard" required>
+                    <label class="form-check-label" for="debitCard">
+                        <span class="font-weight-bold">Debit Card</span>
+                    </label>
+                </div>
+                <div id="debitCardDetails" style="display: none;">
+                    <div class="form-group mt-3">
+                        <label for="DebitCardName">Cardholder Name</label>
+                        <input type="text" class="form-control" id="DebitCardName" placeholder="Enter cardholder name" name="DebitCardName">
+                    </div>
+                    <div class="form-group mt-3">
+                        <label for="DebitCardNumber">Card Number</label>
+                        <input type="text" class="form-control" id="DebitCardNumber" placeholder="Enter card number" name="DebitCardNumber">
+                    </div>
+                </div>
+
+                <!-- Cash on Delivery -->
+                <div class="form-check">
+                    <input class="form-check-input" type="radio" name="paymentMethod" id="cashOnDelivery" value="CashOnDelivery" required>
+                    <label class="form-check-label" for="cashOnDelivery">
+                        <span class="font-weight-bold">Cash on Delivery</span>
+                    </label>
+                </div>
+
+                    <div>
+
+                        <button type="submit" class="btn  btn-outline-dark  btn-lg   mt-4">Place Order</button>
+                    </div>
+
+
+
+               
+
+            </div>
+
+
+
+
+            <div class="col-md-4 col-sm-12 mt-3" style="background-color:#eee;">
+                <a class="nav-link" href="@Url.Action("Cart", "Cart")"><h4 class="text-dark">Your Cart</h4></a>
+
+                <!-- Display cart items, prices, and total -->
+                <!-- Example: -->
+                <div class="card">
+                    <div class="card-body">
+
+
+                        @foreach (var p in Model.Products)
+                        {
+                            <div class="row mt-3">
+                                <div class="col-4">
+                                    <img src="@Url.Content(p.ImageUrl)" class="w-100" alt="@p.Id">
+                                </div>
+                                <div class="col-8">
+                                    <p>@p.Name</p>
+                                    <p class="card-text">Rs <span>@p.Price</span></p>
+                                </div>
+                            </div>
+
+                            @* Add the product's price to the total_price *@
+
+                            total_price += p.Price*p.Quantity;
+
+                        }
+
+
+                    </div>
+                </div>
+
+                <input type="hidden" id="total_price" name="Bill" value="@total_price" />
+
+                <div class="form-group mt-4">
+                    <div class="row">
+                        <div class="col-9">
+                            <input type="text" class="form-control" id="promoCode" placeholder="Discount code or gift code">
+                        </div>
+                        <div class="col-3">
+                            <button type="button" class="btn btn-dark">Apply</button>
+                        </div>
+                    </div>
+
+
+                </div>
+
+                <div class="form-group mt-4">
+                    <div class="row">
+                        <div class="col-7">
+                            <p>SubTotal</p>
+                        </div>
+                        <div class="col-5">
+                            Rs <span>@total_price</span>
+                        </div>
+                    </div>
+
+
+                </div>
+
+                <div class="form-group mt-4">
+                    <div class="row">
+                        <div class="col-7">
+                            <p>Shipping</p>
+                        </div>
+                        <div class="col-5">
+                            Rs 00.00
+                        </div>
+                    </div>
+
+
+                </div>
+
+                <div class="form-group mt-4">
+                    <div class="row">
+                        <div class="col-7">
+                            <p>Total</p>
+                        </div>
+                        <div class="col-5">
+                            Rs <span>@total_price</span>
+                        </div>
+                    </div>
+
+
+                </div>
+
+            </div>
+        </div>
+    </form>
+   
+</div>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const paymentRadios = document.querySelectorAll('input[name="paymentMethod"]');
+        const creditCardDetails = document.getElementById("creditCardDetails");
+        const debitCardDetails = document.getElementById("debitCardDetails");
+
+        function resetPaymentDetails() {
+            creditCardDetails.style.display = "none";
+            debitCardDetails.style.display = "none";
+        }
+
+        paymentRadios.forEach(radio => {
+            radio.addEventListener("change", function () {
+                resetPaymentDetails();
+                if (radio.value === "CreditCard") {
+                    creditCardDetails.style.display = "block";
+                } else if (radio.value === "DebitCard") {
+                    debitCardDetails.style.display = "block";
+                }
+            });
+        });
+
+        // Reset fields on page load
+        resetPaymentDetails();
+    });
+</script>

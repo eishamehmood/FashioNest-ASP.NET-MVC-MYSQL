@@ -1,0 +1,122 @@
+﻿@model Web.Models.ViewModel
+
+@{
+    Layout = null;
+}
+<!--Adding the partial view-->
+<partial name="_PartialView" model="@Model.Categories" />
+
+
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-md-12" style="width: 100%;">
+
+            <div class="product-section">
+                <div class="row">
+
+                    @if(Model.Products==null || !Model.Products.Any()){
+                        <div>
+                           
+                           No Products has been found!
+                        </div>
+                    }else{
+                        @foreach (var p in Model.Products)
+                        {
+                            <div class="col-md-4 col-lg-3 col-sm-6 col-12">
+                                <div class="card product-card" style="padding-bottom:20px;">
+                                    <img src="@Url.Content(p.ImageUrl)" class="card-img-top img-fluid" alt="product1">
+                                    <div class="card-body">
+                                        @*this form is used to show the product details 24/9/2024*@
+                                        <form action="/Product/product_details" method="post">
+                                            <input type="hidden" name="Id" value="@p.Id" />
+                                            <input type="hidden" name="Name" value="@p.Name" />
+                                            <input type="hidden" name="Type" value="@p.Type" />
+                                            <input type="hidden" name="Description" value="@p.Description" />
+                                            <input type="hidden" name="Price" value="@p.Price" />
+                                            <input type="hidden" name="ImageUrl" value="@p.ImageUrl" />
+                                            <input type="hidden" name="Color" value="@p.Color" />
+                                            <input type="hidden" name="FabricMaterial" value="@p.FabricMaterial" />
+                                            <input type="hidden" name="Quantity" value="@p.Quantity" />
+
+                                            <!-- Make clickable items in the form -->
+                                            <button type="submit" class="btn btn-link button-hover" style="padding: 0; text-align: left;">
+                                                <p class="card-title" style="font-size: 14px; font-weight: 500; margin-bottom: 0px; white-space: nowrap;color:black;text-decoration:none;">@p.Id</p>
+                                                <p class="card-title" style="font-size: 14px; font-weight: 500; margin-bottom: 0px; white-space: nowrap;color:black;">@p.Name</p>
+                                                <p class="card-text" style="font-size: 12px; color: #878787; margin-top: 0px; margin-bottom: 0px;">@p.Type</p>
+                                                <div style="font-size: 12px; margin-top: 5px; margin-bottom: 15px;">
+                                                    <ins style="text-decoration: none;color:black;">
+                                                        <span class="money">@p.Price</span>
+                                                    </ins>
+                                                </div>
+                                            </button>
+                                        </form>
+
+                                        <div class="product-actions text-center">
+                                            <form method="post" action="/Product/AddToCart">
+                                                <!-- Add hidden input fields for product details -->
+                                                <input type="hidden" name="Id" value="@p.Id">
+                                                <input type="hidden" name="Name" value="@p.Name">
+                                                <input type="hidden" name="ProductDescription" value="@p.Description">
+                                                <input type="hidden" name="Price" value="@p.Price" />
+                                                <input type="hidden" name="ImageUrl" value="@p.ImageUrl">
+                                                <input type="hidden" name="Type" value="@p.Type">
+                                                <input type="hidden" name="Color" value="@p.Color">
+                                                <input type="hidden" name="FabricMaterial" value="@p.FabricMaterial">
+
+                                                <!-- Add input field for quantity -->
+                                                <div class="quantity-section mb-2" style="display: flex; justify-content: center; align-items: center;">
+                                                    <span class="quantity">Quantity: </span>
+                                                    <button type="button" class="btn btn-light btn-sm" onclick="decreaseQuantity()" style="border: 1px solid #ccc; padding: 5px 10px;">-</button>
+                                                    <input type="number" name="Quantity" value="1" min="1" max="@p.Quantity" id="quantityInput" style="width: 50px; text-align: center; margin: 0 10px; border: 1px solid #ccc; border-radius: 5px;">
+                                                    <button type="button" class="btn btn-light btn-sm" onclick="increaseQuantity()" style="border: 1px solid #ccc; padding: 5px 10px;">+</button>
+                                                </div>
+
+                                                <!-- Update "Add to Cart" button styling -->
+                                                <button type="submit" class="btn btn-dark mt-2 mb-3" style="width: 100%;">
+                                                    Add to Cart
+                                                </button>
+                                                @* <script>
+                                            function decreaseQuantity() {
+                                            const quantityInput = document.getElementById('quantityInput');
+                                            let quantity = parseInt(quantityInput.value);
+                                            if (quantity > 1) {
+                                            quantityInput.value = quantity - 1;
+                                            }
+                                            }
+
+                                            function increaseQuantity() {
+                                            const quantityInput = document.getElementById('quantityInput');
+                                            const maxQuantity = parseInt(quantityInput.max);
+                                            let quantity = parseInt(quantityInput.value);
+                                            if (quantity < maxQuantity) {
+                                            quantityInput.value = quantity + 1;
+                                            }
+                                            }
+                                            </script> *@
+                                            </form>
+                                        </div>
+
+                                        <!--This is the form for add to cart funcionality-->
+
+                                    </div>
+                                </div>
+                            </div>
+
+
+                        }
+                    }
+                   
+
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .button-hover:hover {
+        text-decoration: none;
+
+    }
+</style> 

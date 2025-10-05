@@ -1,0 +1,99 @@
+﻿@{
+    Layout = null;
+}
+@model List<Domain.Entity.Category>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Product</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <h1>Add Product</h1>
+        <form id="addProductForm" enctype="multipart/form-data">
+            <div class="form-group">
+                <label for="productId">Product ID:</label>
+                <input type="text" class="form-control" id="Id" name="Id" required>
+            </div>
+            <div class="form-group">
+                <label for="productName">Product Name:</label>
+                <input type="text" class="form-control" id="Name" name="Name" required>
+            </div>
+            <div class="form-group">
+                <label for="productDescription">Product Description:</label>
+                <textarea class="form-control" id="Description" name="Description" required></textarea>
+            </div>
+            <div class="form-group">
+                <label for="type">Category:</label>
+                <select class="form-control" id="Type" name="Type" required>
+                    <option value="">Select Category</option>
+                    @foreach (var c in Model)
+                    {
+                        <option value="@c.Type">@c.Type</option>
+                    }
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="price">Price:</label>
+                <input type="number" step="0.01" class="form-control" id="Price" name="Price" required>
+            </div>
+            <div class="form-group">
+                <label for="quantity">Quantity:</label>
+                <input type="number" class="form-control" id="Quantity" name="Quantity" required>
+            </div>
+            <div class="form-group">
+                <label for="color">Color:</label>
+                <input type="text" class="form-control" id="Color" name="Color">
+            </div>
+            <div class="form-group">
+                <label for="fabricMaterial">Fabric Material:</label>
+                <input type="text" class="form-control" id="FabricMaterial" name="FabricMaterial">
+            </div>
+            <div class="form-group">
+                <label for="imageUpload">Choose File:</label>
+                <input type="file" class="form-control-file" id="imageUpload" name="ImageFile">
+            </div>
+            <button type="submit" class="btn btn-primary">Submit</button>
+        </form>
+    </div>
+
+    <!-- Replace slim version with full version of jQuery -->
+    <script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/core@2.5.4/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+
+    <script>
+        $(document).ready(function () {
+            $("#addProductForm").on("submit", function (e) {
+                e.preventDefault(); // Prevent default form submission
+
+                var formData = new FormData(this); // Get the form data
+
+                $.ajax({
+                    url: '/Admin/AddData', // URL to the POST action
+                    type: 'POST',
+                    data: formData,
+                    contentType: false,
+                    processData: false,
+                    success: function (response) {
+                        if (response.success) {
+                            alert("Product added successfully!");
+                            // Optionally, reset the form or redirect
+                            $('#addProductForm')[0].reset();
+                        } else {
+                            alert("Failed to add product.");
+                        }
+                    },
+                    error: function () {
+                        alert("An error occurred while adding the product.");
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

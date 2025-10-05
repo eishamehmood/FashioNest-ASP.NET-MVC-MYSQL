@@ -1,0 +1,67 @@
+﻿
+@{
+    ViewData["Title"] = "TrackOrder";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container mt-4 mb-3">
+    <div class="row">
+        <div class="col-12">
+            <ul class="list-unstyled d-flex flex-wrap styles justify-content-center">
+                <li><div class="col-2"><a href="/Product/Sale"><span class="list-category">SALE</span></a></div></li>
+                <li><div class="col-2"><a href="/Product/Unstitched"><span class="list-category">UNSTITCHED</span></a></div></li>
+                <li><div class="col-2"><a href="/Product/ReadytoWear"><span class="list-category">READY TO WEAR</span></a></div></li>
+                <li><div class="col-2"><a href="/Product/NewIn"><span class="list-category">NEW IN</span></a></div></li>
+                <li><div class="col-2"><a href="/Product/Men"><span class="list-category">MAN</span></a></div></li>
+                <li><div class="col-2"><a href="/Product/Accessories"><span class="list-category">BEAUTY AND ACCESSORIES</span></a></div></li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+<div class="container-fuild text-center mt-3 mb-3 p-3" style="background-color:#f8f8f8">
+    <span style="color: black;font-size: 20px;font-weight: 700;">TRACK YOUR ORDER</span>
+</div>
+
+
+
+<div class="container mt-5 mb-5">
+    <div class="row">
+        <div class="col-md-5 mb-3 col-12">
+            <form>
+                <div class="mb-3">
+                    <label for="orderNumber" class="form-label">Enter Order Number:</label>
+                    <input type="text" class="form-control" id="orderNumber" style="border-radius: 12px;" required>
+                </div>
+
+                <div class="mb-3">
+                    <label for="emailAddress" class="form-label">Enter Email Address:</label>
+                    <input type="email" class="form-control" id="emailAddress" style="border-radius: 12px;" required>
+                </div>
+
+               
+                <a href="@Url.Action("OrderTracking", "Cart")" class="btn btn-dark btn-block w-100">ORDER TRACK BY EMAIL</a>
+            </form>
+        </div>
+
+        <div class="col-md-2 text-center my-auto col-12">
+            <span style="color: black;font-size: 16px;font-weight: 700;">OR</span>
+        </div>
+
+        <div class="col-md mb-3 col-12">
+            <form>
+                <div class="mb-3">
+                    <label for="CNNumber" class="form-label">Enter CN# Number:</label>
+                    <input type="text" class="form-control" id="CNNumber" style="border-radius: 12px;" required>
+                </div>
+
+                
+                <a href="@Url.Action("OrderTracking", "Cart")" class="btn btn-dark btn-block w-100">ORDER TRACK BY CN#</a>
+            </form>
+        </div>
+    </div>
+</div>
+
+
+
+
